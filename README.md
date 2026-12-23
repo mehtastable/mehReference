@@ -22,7 +22,7 @@ Double-click `index.html`. It works offline; without a connection you only lose 
 
 **Keys:** `/` search, arrows choose a result, Enter copies it, Shift+Enter opens its page, `[` and `]` previous and next topic, `g` all guides.
 
-**Look:** Appearance > Style switches between Terminal and Classic; Code color switches between Aether Code (colored by meaning) and a single color. Defaults are in `shared/site-config.js`. The colors and coloring script (`shared/aether-code.css`, `.js`) come from the Aether kit's `code/` folder through aether-sync.
+**Look:** Appearance > Style switches between Terminal and Classic; Code color switches between Aether Code (colored by meaning) and a single color. Defaults are in `shared/site-config.js`.
 
 ## Publish on GitHub Pages
 
@@ -57,10 +57,6 @@ python3 tools/run_examples.py        # rebuild search and check the examples
 ```
 
 `run_examples.py` runs the examples it can and saves their real output. It needs Node and Python 3.12+; examples for a language you don't have installed are skipped and keep their saved output. On macOS, `gcc` is really Clang, so C and C++ are skipped unless you install GCC and set `CC` and `CXX`. `tools/check_links.py` tests every docs link, and `tools/check-workflow.yml` can run both weekly on GitHub (move it to `.github/workflows/`).
-
-## Aether
-
-`aether/` and `brand/` come from the Aether kit. `python3 aether-sync/aether.py sync mehReference` updates them.
 
 ## Files
 
