@@ -1,7 +1,7 @@
 // Home page: search across every guide (search-index.js, generated), the guide list, and the Compare page
 // (compare.js for programming languages, shells.js for command lines).
 (function () {
-  const { $, esc, store, LANG, highlight, copy, codeHTML } = MT;
+  const { $, esc, store, OWN, LANG, highlight, copy, codeHTML } = MT;
   const GUIDES = window.GUIDES, INDEX = window.SEARCH_INDEX || [], CMP = window.COMPARE || [], SH = window.SHELLS || [];
   const LIVE = GUIDES.filter(g => !g.status), nameOf = Object.fromEntries(LIVE.map(g => [g.id, g.name]));
   $("#app").innerHTML = `<div class="layout no-side"><main id="main" class="main" tabindex="-1"></main></div>`;
@@ -25,7 +25,7 @@
   const SAME = ["descending reverse reversed reverseorder largest -rn", "duplicates duplicate unique distinct dedupe", "delete remove erase drop rm discard", "list array vector arraylist",
     "map dict dictionary hashmap hash", "append add push", "length size len count", "print output echo println printf", "function method def", "join concat concatenate combine",
     "convert parse cast", "loop for while iterate", "error exception errors exceptions", "thread threads parallel concurrent", "null none nullptr nullopt optional missing", "random rand", "copy clone duplicate cp",
-    "search find grep", "quit exit close leave", "kill stop end terminate taskkill", "undo revert discard", "zip compress archive tar", "unzip extract", "address ip", "folder directory dir folders subfolders", "replace substitute sub sed", "uppercase upper toupper", "lowercase lower tolower", "time date datetime clock", "sleep wait pause", "lambda anonymous", "substring slice substr"].map(g => g.split(" "));
+    "search find grep", "quit exit close leave", "kill stop end terminate taskkill", "undo revert discard", "zip compress archive tar", "unzip extract", "address ip", "folder directory dir folders subfolders", "replace substitute sub sed", "uppercase upper toupper", "lowercase lower tolower", "time date datetime clock", "sleep wait pause", "lambda anonymous", "substring slice substr"].concat(OWN.same || []).map(g => g.split(" "));
   const alike = w => [...new Set(SAME.filter(g => g.includes(w)).flat())].filter(x => x !== w);
   const FILLER = new Set("a an the to of is it in on for with do does how i my me what whats where which who and or from use using get".split(" "));
   function lookup(q) {
@@ -58,14 +58,15 @@
 
   function home(q = "", at = "") {
     const groups = [...new Set(GUIDES.filter(g => g.group).map(g => g.group))], planned = GUIDES.filter(g => g.status === "planned");
-    main.innerHTML = `<div class="home"><section class="hero hero-hub"><h1>What do you need to look up<i>?</i></h1>
-        <div class="hub-search"><input id="hub-q" type="search" placeholder="Try: git undo commit   vim replace   python read file" autocomplete="off" spellcheck="false" aria-label="Search every guide" value="${esc(q)}"></div></section>
+    main.innerHTML = `<div class="home"><section class="hero hero-hub"><h1>${esc(OWN.question)}<i>?</i></h1>
+        <div class="hub-search"><input id="hub-q" type="search" placeholder="${esc(OWN.example)}" autocomplete="off" spellcheck="false" aria-label="Search every guide" value="${esc(q)}"></div></section>
       <div class="hits" id="hits" aria-live="polite"></div>
       <div id="guides">${groups.map(n => `<h2>${esc(n)}</h2><div class="tile-grid">${GUIDES.filter(g => g.group === n).map(card).join("")}</div>`).join("")}</div>
-      <h2>Side by side</h2><div class="tile-grid">
+      ${(OWN.tiles || []).map(([title, tiles]) => `<h2>${esc(title)}</h2><div class="tile-grid">${tiles.map(([glyph, name, desc, url]) => `<a class="guide-tile" href="${url}"><span class="glyph" aria-hidden="true">${esc(glyph)}</span><span><b>${esc(name)}</b><small>${esc(desc)}</small></span></a>`).join("")}</div>`).join("")}
+      ${CMP.length ? `<h2>Side by side</h2><div class="tile-grid">
         <a class="guide-tile" href="#compare/shells"><span class="glyph" aria-hidden="true">⇄</span><span><b>Shell phrasebook</b><small>Bash, PowerShell and Command Prompt</small></span></a>
-        <a class="guide-tile" href="#compare"><span class="glyph" aria-hidden="true">⇄</span><span><b>Languages compared</b><small>The same task in Python, C, C++, Java and Bash</small></span></a></div>
-      <p class="footnote">Planned: ${planned.map(g => esc(g.name)).join(", ")}.</p></div>`;
+        <a class="guide-tile" href="#compare"><span class="glyph" aria-hidden="true">⇄</span><span><b>Languages compared</b><small>The same task in Python, C, C++, Java and Bash</small></span></a></div>` : ""}
+      ${planned.length ? `<p class="footnote">Planned: ${planned.map(g => esc(g.name)).join(", ")}.</p>` : ""}</div>`;
     const input = $("#hub-q");
     let all = false;
     let draw = () => {
@@ -93,7 +94,7 @@
     draw();
     if (!at && matchMedia("(pointer: fine)").matches) input.focus({ preventScroll: true });   // ready to type, without popping up a phone keyboard
     if (at) $("#" + at)?.scrollIntoView(); else main.scrollTop = 0;
-    document.title = "meh.Reference";
+    document.title = OWN.name;
   }
 
   const LANGS = ["python", "c", "cpp", "java", "bash"];
@@ -136,7 +137,7 @@
     const [h, id] = location.hash.slice(1).split("/");
     main.scrollTop = 0;
     line(h === "compare" ? "Compare" : "Search", h === "compare" ? (id === "shells" ? "shells" : "languages") : `${LIVE.length} guides, ${ROWS.length} entries`, h === "compare" ? [["/", "filter"], ["click", "copy"], ["g", "all guides"]] : [["↑ ↓", "choose"], ["Enter", "copy"], ["Shift+Enter", "open"], ["Esc", "clear"]]);
-    if (h === "compare") id === "shells" ? shells() : compare(id);
+    if (h === "compare" && CMP.length) id === "shells" ? shells() : compare(id);
     else home(h.startsWith("q=") ? decodeURIComponent(location.hash.slice(3)) : "", h === "guides" ? h : "");
   }
   addEventListener("hashchange", route); route();

@@ -1,8 +1,9 @@
 // Guide engine: the cheat sheet (a guide's first page), topic pages, sidebar and search.
 // A guide supplies window.GUIDE (guide.js), window.ENTRIES (content/*.js) and window.OUTPUTS (outputs.js, generated).
 (function () {
-  const { $, esc, store, root, LANG, copy, highlight, codeHTML } = MT;
-  const G = window.GUIDE, OUT = window.OUTPUTS || {}, VERS = window.TOOLCHAIN || {};
+  const { $, esc, store, root, OWN, LANG, copy, highlight, codeHTML } = MT;
+  const G = window.GUIDE, OUT = window.OUTPUTS || {}, VERS = window.TOOLCHAIN || {}, TESTED = window.TESTED || {};
+  const BOARDS = { uno: "Uno", esp32: "ESP32", teensy: "Teensy 4.1" };
   const CATS = G.groups.flatMap(g => g.categories);
   const ENTRIES = CATS.flatMap(c => window.ENTRIES.filter(e => e.cat === c));
   const byId = Object.fromEntries(ENTRIES.map(e => [e.id, e]));
@@ -55,22 +56,22 @@
     const i = ENTRIES.indexOf(e), prev = ENTRIES[i - 1], next = ENTRIES[i + 1], L = LANG[langOf(e)], tested = e.id in OUT;
     main.innerHTML = `<article>
       <div class="crumbs"><a href="#">${esc(G.name)}</a><span class="sep">/</span><span>${esc(e.cat)}</span>
-        ${G.id === "cpp" && /^c(pp)?$/.test(langOf(e)) ? `<em class="badge std">${L.name}</em>` : ""}${e.std ? `<em class="badge std">${esc(e.std)}</em>` : ""}</div>
+        ${G.id === "cpp" && /^c(pp)?$/.test(langOf(e)) ? `<em class="badge std">${L.name}</em>` : ""}${e.std ? `<em class="badge std">${esc(e.std)}</em>` : ""}${(e.boards || []).map(b => `<em class="badge std">${BOARDS[b]}</em>`).join("")}</div>
       <h1>${esc(e.title)}</h1><p class="summary">${esc(e.sum)}</p>
       ${e.when?.length ? `<section class="sec sec-when"><h2>When to use</h2><div class="when-box">${list(e.when)}</div></section>` : ""}
       ${e.syn?.length ? `<section class="sec sec-params"><h2>Syntax</h2><table class="params">${rows(e)}</table></section>` : ""}
       ${e.gotchas?.length ? `<section class="sec sec-gotchas"><h2>Gotchas</h2><div class="callout">${list(e.gotchas)}</div></section>` : ""}
       ${e.code ? `<section class="sec sec-code"><h2>Example</h2>
         <div class="code-wrap"><div class="code-bar"><span>${L.name}</span><button class="copy-btn" type="button">Copy</button></div><pre><code data-lang="${langOf(e)}">${esc(e.code)}</code></pre></div>
-        ${e.norun ? `<p class="how">Not tested here: ${esc(e.norun[0].toLowerCase() + e.norun.slice(1))}</p>` : ""}</section>` : ""}
-      ${tested ? `<section class="sec sec-output"><h2>Output</h2><pre class="out">${esc(OUT[e.id] || "(no output)")}</pre><p class="how">From a real run with ${esc(VERS[langOf(e)]?.version || "")}.</p></section>` : ""}
+        ${e.norun ? `<p class="how">Not tested here: ${esc(e.norun[0].toLowerCase() + e.norun.slice(1))}</p>` : e.boards && !tested ? `<p class="how">Compiled for ${e.boards.map(b => BOARDS[b]).join(" and ")}, but not run.</p>` : ""}</section>` : ""}
+      ${tested ? `<section class="sec sec-output"><h2>Output</h2><pre class="out">${esc(OUT[e.id] || "(no output)")}</pre><p class="how">From a real run with ${esc(TESTED[e.id] || VERS[langOf(e)]?.version || "")}.</p></section>` : ""}
       ${e.docs?.length ? `<section class="sec sec-docs"><h2>Docs &amp; sources</h2><ul class="docs">${e.docs.map(([l, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(l)} ↗</a></li>`).join("")}</ul></section>` : ""}
       ${e.see?.length ? `<p class="see">See also: ${e.see.map(s => `<a href="#${s}">${esc(byId[s].title)}</a>`).join(" · ")}</p>` : ""}
       <nav class="pager" aria-label="Previous and next"><span>${prev ? `<a href="#${prev.id}"><small>← Previous</small>${esc(prev.title)}</a>` : ""}</span><span style="text-align:right">${next ? `<a href="#${next.id}"><small>Next →</small>${esc(next.title)}</a>` : ""}</span></nav>
     </article>`;
     highlight(main);
     const btn = main.querySelector(".copy-btn"); if (btn) btn.onclick = () => copy(e.code, btn);
-    document.title = `${e.title} · ${G.name} · meh.Reference`;
+    document.title = `${e.title} · ${G.name} · ${OWN.name}`;
   }
 
   function renderSheet() {
@@ -92,7 +93,7 @@
       }).join("") || `<p class="nav-empty">Nothing here matches. <a href="${root}/index.html#q=${encodeURIComponent($("#sheet-q").value)}">Search every guide</a></p>`;
     };
     $("#sheet-q").oninput = draw; $("#sheet-print").onclick = () => print(); draw();
-    document.title = `${G.name} · meh.Reference`;
+    document.title = `${G.name} · ${OWN.name}`;
   }
 
   // tmux-style line at the bottom: where you are, and the keys that work here

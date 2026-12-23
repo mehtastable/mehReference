@@ -13,12 +13,14 @@ window.GUIDES = [
 
   { id: "vim", name: "Vim / vi", glyph: ":wq", group: "Editors", desc: "Survive, move, edit, replace" },
   { id: "editors", name: "Text Editors", glyph: "|", group: "Editors", desc: "VS Code, nano, Emacs, regex" },
+  { id: "ides", name: "IDEs", glyph: "▶", group: "Editors", desc: "Which one for each language, shortcuts" },
 
   { id: "git", name: "Git & GitHub", glyph: "git", group: "Tools & systems", desc: "Everyday commands, undo, branches" },
   { id: "linux", name: "Linux Admin", glyph: "#", group: "Tools & systems", desc: "Services, SSH, network, disks" },
   { id: "docker", name: "Docker", glyph: "dkr", group: "Tools & systems", desc: "Containers, images, Compose" },
 
   { id: "datascience", name: "Data Science", glyph: "ds", group: "Tools & systems", status: "external", url: "../mehDataScience/index.html", desc: "meh.DataScience: its own site" },
+  { id: "embedded", name: "Boards & FPGAs", glyph: "mcu", group: "Tools & systems", status: "external", url: "../mehEmbedded/index.html", desc: "meh.Embedded: Arduino, ESP32, Teensy, Verilog" },
 
-  ...["Arduino / ESP32", "JavaScript / TypeScript", "HTML / CSS", "Verilog / FPGA", "MATLAB", "LaTeX", "Markdown", "Algorithms & data structures"].map(name => ({ name, status: "planned" })),
+  ...["JavaScript / TypeScript", "HTML / CSS", "MATLAB", "LaTeX", "Markdown", "Algorithms & data structures"].map(name => ({ name, status: "planned" })),
 ];

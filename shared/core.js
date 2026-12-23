@@ -1,5 +1,6 @@
 // Shared by every page: header, Appearance menu, small helpers.
 // The page sets <body data-root=".." data-guide="python">; root is the path back to the repo's top folder.
+// Another site can reuse these files by setting window.SITE_INFO in its guides.js (name, logo, links, question...).
 window.MT = (function () {
   const root = document.body.dataset.root || ".", guide = document.body.dataset.guide || "";
   const $ = s => document.querySelector(s);
@@ -8,7 +9,10 @@ window.MT = (function () {
     get(k) { try { return localStorage.getItem(k); } catch { return null; } },
     set(k, v) { try { localStorage.setItem(k, v); } catch {} },
   };
+  const OWN = Object.assign({ name: "meh.Reference", logo: "brand/meh-reference-lockup-dark.svg", width: 210, question: "What do you need to look up", example: "Try: git undo commit   vim replace   python read file",
+    links: [["Search", "index.html"], ["Guides", "index.html#guides"], ["Compare", "index.html#compare"]] }, window.SITE_INFO);
   const LANG = {
+    arduino: { name: "Arduino sketch", hl: "cpp", ext: "ino" }, verilog: { name: "SystemVerilog", hl: "verilog", ext: "sv" }, tcl: { name: "Constraints", hl: "tcl" },
     python: { name: "Python", hl: "python", ext: "py" }, c: { name: "C", hl: "c", ext: "c" },
     cpp: { name: "C++", hl: "cpp", ext: "cpp" }, java: { name: "Java", hl: "java", ext: "java" },
     bash: { name: "Bash", hl: "bash", ext: "sh" }, powershell: { name: "PowerShell", hl: "powershell" }, cmd: { name: "Batch file", hl: "dos" },
@@ -19,11 +23,9 @@ window.MT = (function () {
   document.body.insertAdjacentHTML("afterbegin", `
   <header class="topbar">
     <button id="menu-btn" class="icon-btn" aria-label="Toggle menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
-    <a class="brand-lockup" href="${root}/index.html" aria-label="meh.Reference home"><img src="${root}/brand/meh-reference-lockup-dark.svg" alt="meh.Reference" width="210" height="38"></a>
+    <a class="brand-lockup" href="${root}/index.html" aria-label="${OWN.name} home"><img src="${root}/${OWN.logo}" alt="${OWN.name}" width="${OWN.width}" height="38"></a>
     <div class="topbar-right">
-      <a class="top-link" href="${root}/index.html">Search</a>
-      <a class="top-link" href="${root}/index.html#guides">Guides</a>
-      <a class="top-link" href="${root}/index.html#compare">Compare</a>
+      ${OWN.links.map(([label, url]) => `<a class="top-link" href="${root}/${url}">${esc(label)}</a>`).join("")}
       <a class="top-link wide" href="https://mehtastable.github.io/">mehtastable ↗</a>
       <div class="appearance">
         <button class="theme-btn" id="appearanceBtn" type="button" aria-expanded="false" aria-controls="appearancePanel" title="Theme and background">
@@ -129,5 +131,5 @@ window.MT = (function () {
     const el = $(".status-line");
     return (where, what, keys) => (el.innerHTML = `<b>${esc(where)}</b><span class="what">${esc(what)}</span><span class="keys">${keys.map(([k, v]) => `<span><kbd>${esc(k)}</kbd> ${esc(v)}</span>`).join("")}</span>`);
   }
-  return { statusLine, codeHTML, $, esc, store, root, guide, LANG, copy, highlight, search };
+  return { OWN, statusLine, codeHTML, $, esc, store, root, guide, LANG, copy, highlight, search };
 })();

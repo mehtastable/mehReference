@@ -10,7 +10,7 @@ It's a plain static site: no accounts, no servers, nothing to install. To learn 
 |---|---|
 | Languages | `python/`, `cpp/` (C and C++), `java/`, `sql/` |
 | Command line | `terminal/` (shortcuts, tmux, macOS), `bash/`, `powershell/`, `cmd/` |
-| Editors | `vim/`, `editors/` (VS Code, nano, Emacs, regex) |
+| Editors | `vim/`, `editors/` (VS Code, nano, Emacs, regex), `ides/` (which IDE for each language) |
 | Tools & systems | `git/`, `linux/`, `docker/` |
 | Side by side | `shells.js` (Bash, PowerShell, Command Prompt), `compare.js` (Python, C, C++, Java, Bash) |
 

@@ -18,6 +18,6 @@ window.GUIDE = {
     ["Lock a mutex", "std::scoped_lock", "threads-mutex", "Unlocks on every path out of the block."],
     ["Read text safely in C", "fgets + strtol", "c-strings", "Bounded, and conversion errors are detectable."],
   ],
-  footnote: "C examples compile as C17 and C++ examples as C++23 with GCC, with -Wall -Wextra. Entries that need C++20 or C++23 are labeled. For microcontroller specifics, see the planned Arduino / ESP32 guide.",
+  footnote: "C examples compile as C17 and C++ examples as C++23 with GCC, with -Wall -Wextra. Entries that need C++20 or C++23 are labeled. For microcontroller specifics, see meh.Embedded.",
 };
 window.ENTRIES = [];
