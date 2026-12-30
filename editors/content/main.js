@@ -1,5 +1,5 @@
 ENTRIES.push(
-{ id: "vscode-move", title: "VS Code: Open & Navigate", cat: "VS Code", tags: ["command palette", "quick open", "go to definition", "sidebar", "terminal", "visual studio code"],
+{ id: "vscode-move", title: "VS Code: Open & Navigate", cat: "VS Code", tags: ["vscode", "command palette", "quick open", "go to definition", "sidebar", "terminal", "visual studio code"],
   sum: "macOS keys first, then Windows and Linux.",
   syn: [
     ["Cmd+Shift+P | Ctrl+Shift+P", "Command Palette: search every command."],
@@ -17,7 +17,7 @@ ENTRIES.push(
   ],
   gotchas: ["On macOS, install the code command first: Command Palette, 'Shell Command: Install code command in PATH'."],
   docs: [["VS Code: keyboard shortcuts", "https://code.visualstudio.com/docs/configure/keybindings"], ["VS Code: code navigation", "https://code.visualstudio.com/docs/editing/editingevolved"]] },
-{ id: "vscode-edit", title: "VS Code: Edit Faster", cat: "VS Code", tags: ["multi cursor", "multiple cursors", "move line", "duplicate", "comment", "format", "fold"],
+{ id: "vscode-edit", title: "VS Code: Edit Faster", cat: "VS Code", tags: ["vscode", "multi cursor", "multiple cursors", "move line", "duplicate", "comment", "format", "fold"],
   sum: "macOS keys first, then Windows and Linux.",
   syn: [
     ["Cmd+D | Ctrl+D", "Also select the next match."],
@@ -33,7 +33,7 @@ ENTRIES.push(
     ["Option+Cmd+[ | Ctrl+Shift+[", "Fold this section."],
   ],
   docs: [["VS Code: basic editing", "https://code.visualstudio.com/docs/editing/codebasics"], ["Shortcut sheet for macOS (PDF)", "https://code.visualstudio.com/shortcuts/keyboard-shortcuts-macos.pdf"], ["Shortcut sheet for Windows (PDF)", "https://code.visualstudio.com/shortcuts/keyboard-shortcuts-windows.pdf"]] },
-{ id: "vscode-code", title: "VS Code: Refactor & Debug", cat: "VS Code", tags: ["rename", "debug", "breakpoint", "quick fix", "intellisense", "refactor"],
+{ id: "vscode-code", title: "VS Code: Refactor & Debug", cat: "VS Code", tags: ["vscode", "rename", "debug", "breakpoint", "quick fix", "intellisense", "refactor"],
   sum: "macOS keys first where they differ.",
   syn: [
     ["F2", "Rename everywhere, understanding the code."],
@@ -43,7 +43,7 @@ ENTRIES.push(
     ["F5, Shift+F5", "Start or continue debugging; stop."],
     ["F9", "Breakpoint on or off."],
     ["F10, F11, Shift+F11", "Step over, into, out."],
-    ["Right-click a breakpoint", "Add a condition, or a message to log."],
+    ["Right-click a breakpoint", "Add a condition, or a message to log.", "text"],
     ["Cmd+Shift+B | Ctrl+Shift+B", "Run the build task."],
   ],
   gotchas: ["Rename and definitions need the extension for that language, such as Python or C/C++.", "On a Mac, F-keys may need Fn held down."],

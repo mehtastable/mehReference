@@ -6,6 +6,14 @@ window.GUIDES = [
   { id: "java", name: "Java", glyph: "jv", group: "Languages", desc: "Java 21, collections, streams" },
   { id: "sql", name: "SQL", glyph: "sql", group: "Languages", desc: "Joins, grouping, window functions" },
 
+  { id: "rust", name: "Rust", glyph: "rs", group: "Languages", desc: "Ownership, enums, errors, Cargo" },
+  { id: "fortran", name: "Fortran", glyph: "f90", group: "Languages", desc: "Arrays, modules, formats, old code" },
+
+  { id: "r", name: "R", glyph: "R", group: "Math & statistics", desc: "Data frames, dplyr, ggplot2, tests" },
+  { id: "matlab", name: "MATLAB", glyph: "M", group: "Math & statistics", desc: "Matrices, plots, fitting, ODEs" },
+  { id: "mathematica", name: "Mathematica", glyph: "∫", group: "Math & statistics", desc: "Solve, integrate, plot, patterns" },
+  { id: "spss", name: "SPSS", glyph: "Σ", group: "Math & statistics", desc: "Syntax and menus, which test to use" },
+
   { id: "terminal", name: "Terminal", glyph: ">_", group: "Command line", desc: "Shortcuts, tmux, aliases, macOS" },
   { id: "bash", name: "Bash", glyph: "$", group: "Command line", desc: "Files, pipes, grep/sed/awk, scripts" },
   { id: "powershell", name: "PowerShell", glyph: "PS>", group: "Command line", desc: "Objects, files, scripts, Windows admin" },
@@ -22,5 +30,5 @@ window.GUIDES = [
   { id: "datascience", name: "Data Science", glyph: "ds", group: "Tools & systems", status: "external", url: "../mehDataScience/index.html", desc: "meh.DataScience: its own site" },
   { id: "embedded", name: "Boards & FPGAs", glyph: "mcu", group: "Tools & systems", status: "external", url: "../mehEmbedded/index.html", desc: "meh.Embedded: Arduino, ESP32, Teensy, Verilog" },
 
-  ...["JavaScript / TypeScript", "HTML / CSS", "MATLAB", "LaTeX", "Markdown", "Algorithms & data structures"].map(name => ({ name, status: "planned" })),
+  ...["JavaScript / TypeScript", "HTML / CSS", "LaTeX", "Markdown", "Algorithms & data structures"].map(name => ({ name, status: "planned" })),
 ];

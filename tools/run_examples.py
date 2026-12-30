@@ -7,7 +7,8 @@
     python3 tools/run_examples.py --check         # change nothing; fail if any output differs (used on GitHub)
 
 Writes <guide>/outputs.js and search-index.js, and refreshes the cache tags in every index.html.
-Entries with a "norun" note are skipped. Needs node, gcc/g++ 13+, JDK 21+, Python 3.12+ and pytest.
+Entries with a "norun" note are skipped. Needs node, gcc/g++ 13+, JDK 21+, Python 3.12+ and pytest;
+and for the newer guides rustc, gfortran, R with dplyr, GNU Octave (MATLAB), Mathics (Mathematica) and PSPP (SPSS).
 A language whose compiler is missing or too old is skipped with a warning, and its saved outputs are kept.
 """
 import concurrent.futures as cf
@@ -33,6 +34,13 @@ LANGS = {
     "bash": dict(file="{id}.sh", build=["bash", "-n", "{id}.sh"], run=["bash", "{id}.sh"], show="bash file.sh", version=["bash", "--version"], least=(3, 2), label="Bash "),
     "sql": dict(file="{id}.sql", build=None, run=[sys.executable, str(ROOT / "tools" / "run_sql.py"), "{id}.sql"], show="sqlite3", version=[sys.executable, "-c", "import sqlite3; print(sqlite3.sqlite_version)"], least=(3, 40), label="SQLite "),
     "java": dict(file="Main.java", build=["javac", "-Xlint:all,-serial", "-Werror", "-encoding", "UTF-8", "Main.java"], run=["java", "-Dstdout.encoding=UTF-8", "Main"], show="javac Main.java && java Main", version=["javac", "-version"], least=(21,), label="JDK "),
+    "rust": dict(file="{id}.rs", build=["rustc", "--edition", "2024", "-D", "warnings", "{id}.rs", "-o", "app"], run=["./app"], show="rustc --edition 2024", version=["rustc", "--version"], least=(1, 85), label="Rust "),
+    "fortran": dict(file="{id}.f90", build=["gfortran", "-std=f2018", "-Wall", "-Wextra", "-Werror", "{id}.f90", "-o", "app"], run=["./app"], show="gfortran -std=f2018 -Wall -Wextra", version=["gfortran", "-dumpfullversion"], least=(11,), label="gfortran "),
+    "r": dict(file="{id}.R", build=None, run=["Rscript", "--vanilla", "{id}.R"], show="Rscript file.R", version=["Rscript", "--version"], least=(4, 2), label="R "),
+    # MATLAB, Mathematica and SPSS are paid programs. The examples run in free ones that read the same code.
+    "matlab": dict(file="{id}.m", build=None, run=["octave-cli", "--quiet", "--no-init-file", "{id}.m"], show="octave file.m", version=["octave-cli", "--version"], least=(8,), label="GNU Octave ", note=", not MATLAB itself"),
+    "mathematica": dict(file="{id}.wl", build=None, run=["mathics3", "--quiet", "-f", "{id}.wl"], show="mathics3 -f file.wl", version=["mathics3", "--version"], least=(9,), label="Mathics ", note=", not Mathematica itself"),
+    "spss": dict(file="{id}.sps", build=None, run=["pspp", "-O", "format=txt", "-O", "width=150", "{id}.sps"], show="pspp file.sps", version=["pspp", "--version"], least=(1, 6), label="PSPP ", note=", not SPSS itself"),
 }
 DUMP = r'''
 const fs=require("fs"),vm=require("vm"),out={guides:{},compare:[]};
@@ -56,7 +64,7 @@ COMPARE_WRAP = {
 
 
 def clean_env():
-    env = dict(os.environ, PYTHONIOENCODING="utf-8", TZ="UTC", LC_ALL="C.UTF-8")
+    env = dict(os.environ, PYTHONIOENCODING="utf-8", TZ="UTC", LC_ALL="C.UTF-8", MATHICS_CHARACTER_ENCODING="ASCII")
     for k in ("JAVA_TOOL_OPTIONS", "_JAVA_OPTIONS", "JDK_JAVA_OPTIONS"):
         env.pop(k, None)           # the JVM prints a notice when these are set
     for k in [k for k in env if k.startswith("GIT_")]:
@@ -75,14 +83,14 @@ def toolchain():
             print(f"warning: {exe} not found, skipping {lang}")
             continue
         r = subprocess.run(spec["version"], capture_output=True, text=True, env=ENV)
-        num = re.search(r"\d+(\.\d+)*", r.stdout + r.stderr)[0]
+        num = re.search(r"\d+(\.\d+)*", (r.stdout + r.stderr).replace("Mathics3", ""))[0]
         if lang in ("c", "cpp") and "clang" in subprocess.run([exe, "--version"], capture_output=True, text=True).stdout.lower():
             print(f"warning: {exe} is Clang (the default on macOS). Install GCC and run with CC=gcc-15 CXX=g++-15; skipping {lang}")
             continue
         if tuple(map(int, num.split(".")))[:len(spec["least"])] < spec["least"]:
             print(f"warning: {exe} {num} is too old for these examples, skipping {lang}")
             continue
-        found[lang] = {"version": f"{spec.get('label', 'Python ')}{num}", "command": spec["show"]}
+        found[lang] = {"version": f"{spec.get('label', 'Python ')}{num}{spec.get('note', '')}", "command": spec["show"]}
     return found
 
 
@@ -105,7 +113,7 @@ def execute(lang, name, code):
             stamp = "2026-12-22T09:00:00+0000"
             env.update(HOME=work, GIT_CONFIG_NOSYSTEM="1", GIT_AUTHOR_DATE=stamp, GIT_COMMITTER_DATE=stamp, GIT_PAGER="cat", GIT_EDITOR="true",
                        GIT_AUTHOR_NAME="Ada", GIT_AUTHOR_EMAIL="ada@example.com", GIT_COMMITTER_NAME="Ada", GIT_COMMITTER_EMAIL="ada@example.com")
-        r = subprocess.run(fill(spec["run"]), cwd=work, capture_output=True, text=True, encoding="utf-8", env=env, timeout=60)
+        r = subprocess.run(fill(spec["run"]), cwd=work, capture_output=True, text=True, encoding="utf-8", env=env, timeout=60, stdin=subprocess.DEVNULL)
         if r.returncode or r.stderr.strip():
             return None, f"exit {r.returncode}: {(r.stderr or r.stdout).strip()}"
         # pytest prints how long it took; that changes every time
@@ -198,7 +206,7 @@ def main():
                 f"window.OUTPUTS = {json.dumps({i: new[i] for i in order}, indent=1, ensure_ascii=False)};\n", encoding="utf-8")
     if not checking:
         index = [{"g": g, "id": e["id"], "title": e["title"], "sum": e["sum"], "tags": e.get("tags", []),
-                  "cat": e["cat"], "l": e.get("lang") or d["guide"]["lang"], "syn": e.get("syn", [])}
+                  "cat": e["cat"], "l": e.get("lang") or d["guide"]["lang"], "syn": e.get("syn", []), **({"get": d["guide"]["downloads"]} if d["guide"].get("downloads") and e is d["entries"][0] else {}), **{k: True for k in ("plain", "keys") if e.get(k) or d["guide"].get(k)}}
                  for g, d in guides.items() for e in d["entries"]]
         (ROOT / "search-index.js").write_text(
             "// Generated by tools/run_examples.py. Do not edit by hand.\n"

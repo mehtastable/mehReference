@@ -1,5 +1,5 @@
 window.GUIDE = {
-  id: "vim", name: "Vim / vi", lang: "text",
+  id: "vim", keys: true, name: "Vim / vi", lang: "text",
   intro: "Get in, edit, get out.",
   groups: [
     { name: "Basics", categories: ["Basics"] },

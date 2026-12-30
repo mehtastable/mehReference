@@ -8,13 +8,14 @@ It's a plain static site: no accounts, no servers, nothing to install. To learn 
 
 | Section | Guides |
 |---|---|
-| Languages | `python/`, `cpp/` (C and C++), `java/`, `sql/` |
+| Languages | `python/`, `cpp/` (C and C++), `java/`, `sql/`, `rust/`, `fortran/` |
+| Math & statistics | `r/`, `matlab/`, `mathematica/`, `spss/` |
 | Command line | `terminal/` (shortcuts, tmux, macOS), `bash/`, `powershell/`, `cmd/` |
-| Editors | `vim/`, `editors/` (VS Code, nano, Emacs, regex), `ides/` (which IDE for each language) |
+| Editors | `vim/`, `editors/` (VS Code, nano, Emacs, regex), `ides/` (which IDE for each language, with download links) |
 | Tools & systems | `git/`, `linux/`, `docker/` |
 | Side by side | `shells.js` (Bash, PowerShell, Command Prompt), `compare.js` (Python, C, C++, Java, Bash) |
 
-Each guide is its own folder and opens on a printable cheat sheet. Click any piece of code to copy it; press `/` to search.
+Each guide is its own folder and opens on a printable cheat sheet. Click any piece of code to copy it; press `/` to search. Shortcuts, menus and names don't copy, and program names in the IDE guide link to their download page.
 
 ## Open it
 
@@ -37,7 +38,9 @@ Push the repository, then go to Settings → Pages → Deploy from a branch → 
 | Field | What it is |
 |---|---|
 | `id`, `title`, `cat`, `tags`, `sum` | URL slug, name, category (listed in the guide's `guide.js`), extra search words, one or two sentences |
-| `syn` | Rows of `[code, meaning]` |
+| `syn` | Rows of `[code, meaning]`. Shortcuts, menu paths and web addresses are recognized; to decide yourself, add `"text"` or `"copy"` as a third value |
+| `plain` | `true` when every row holds names or facts instead of code |
+| `get` | Download buttons: names from `downloads` in the guide's `guide.js` |
 | `gotchas`, `docs`, `when`, `see` | Common mistakes; `[label, url]` links (at least one); when to use it; related ids |
 | `code` | Optional complete example, in ``String.raw`...` `` so backslashes stay as typed. In the Bash guide use ``sh`...` `` and write `§{x}` for `${x}` |
 | `norun` | Why the example can't be tested automatically |
@@ -56,7 +59,7 @@ python3 tools/new_guide.py --pages   # only after adding or renaming a content f
 python3 tools/run_examples.py        # rebuild search and check the examples
 ```
 
-`run_examples.py` runs the examples it can and saves their real output. It needs Node and Python 3.12+; examples for a language you don't have installed are skipped and keep their saved output. On macOS, `gcc` is really Clang, so C and C++ are skipped unless you install GCC and set `CC` and `CXX`. `tools/check_links.py` tests every docs link, and `tools/check-workflow.yml` can run both weekly on GitHub (move it to `.github/workflows/`).
+`run_examples.py` runs the examples it can and saves their real output. MATLAB, Mathematica and SPSS are paid programs, so their examples run in GNU Octave, Mathics and PSPP, which are free and read the same code. It needs Node and Python 3.12+; examples for a language you don't have installed are skipped and keep their saved output. On macOS, `gcc` is really Clang, so C and C++ are skipped unless you install GCC and set `CC` and `CXX`. `tools/check_links.py` tests every docs link, and `tools/check-workflow.yml` can run both weekly on GitHub (move it to `.github/workflows/`).
 
 ## Files
 

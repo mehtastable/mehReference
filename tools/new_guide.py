@@ -41,6 +41,7 @@ PAGE = '''<!DOCTYPE html>
 <body data-root="{root}" data-guide="{id}">
 <div id="app"><noscript><p style="padding:24px">This site needs JavaScript to show its pages.</p></noscript></div>
 <script src="{root}/shared/hljs/highlight.js?v=0"></script>
+<script src="{root}/shared/langs.js?v=0"></script>
 <script src="{root}/shared/aether-code.js?v=0"></script>
 {scripts}
 </body>

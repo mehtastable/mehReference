@@ -44,7 +44,18 @@
   });
 
   const list = items => `<ul class="clean">${items.map(i => `<li>${esc(i)}</li>`).join("")}</ul>`;
-  const rows = e => (r => r.map(([k, v]) => `<tr><td><code>${codeHTML(k, /^(ini|yaml|dockerfile|vim)$/.test(langOf(e)) && G.lang !== "sql" ? G.lang : langOf(e), true)}</code></td><td>${esc(v)}</td></tr>`).join(""))(e.rows || e.syn);
+  // In rows with nothing to copy, program names listed in GUIDE.downloads become links to their download page.
+  const NAMES = Object.keys(G.downloads || {}).sort((a, b) => b.length - a.length).map(n => n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+  const NAME = NAMES.length ? new RegExp(`(?<![\\w-])(${NAMES.join("|")})(?![\\w-])`) : null;
+  const linked = t => !NAME ? esc(t) : t.split(NAME).map((x, i) => i % 2 ? `<a class="get" href="${esc(G.downloads[x])}" target="_blank" rel="noopener">${esc(x)} ↗</a>` : esc(x)).join("");
+  const lang = e => /^(ini|yaml|dockerfile|vim)$/.test(langOf(e)) && G.lang !== "sql" ? G.lang : langOf(e);
+  const first = (r, e) => ({
+    copy: () => `<td><code title="Click to copy">${codeHTML(r[0], lang(e), true)}</code></td>`,
+    keys: () => `<td class="keys">${esc(r[0])}</td>`,
+    text: () => `<td class="plain">${linked(r[0])}</td>`,
+    link: () => `<td class="plain"><a href="${esc(MT.rowURL(r[0]))}" target="_blank" rel="noopener">${esc(r[0])} ↗</a></td>`,
+  })[MT.rowKind(r, { plain: e.plain, keys: G.keys })]();
+  const rows = e => (e.rows || e.syn).map(r => `<tr>${first(r, e)}<td>${e.plain ? linked(r[1]) : esc(r[1])}</td></tr>`).join("");
   // Click any piece of syntax to copy it.
   main.addEventListener("click", ev => {
     const c = ev.target.closest("td > code");
@@ -58,8 +69,9 @@
       <div class="crumbs"><a href="#">${esc(G.name)}</a><span class="sep">/</span><span>${esc(e.cat)}</span>
         ${G.id === "cpp" && /^c(pp)?$/.test(langOf(e)) ? `<em class="badge std">${L.name}</em>` : ""}${e.std ? `<em class="badge std">${esc(e.std)}</em>` : ""}${(e.boards || []).map(b => `<em class="badge std">${BOARDS[b]}</em>`).join("")}</div>
       <h1>${esc(e.title)}</h1><p class="summary">${esc(e.sum)}</p>
+      ${e.get?.length ? `<p class="get-row">${e.get.map(n => `<a class="btn ghost" href="${esc(G.downloads[n])}" target="_blank" rel="noopener">Get ${esc(n)} ↗</a>`).join("")}</p>` : ""}
       ${e.when?.length ? `<section class="sec sec-when"><h2>When to use</h2><div class="when-box">${list(e.when)}</div></section>` : ""}
-      ${e.syn?.length ? `<section class="sec sec-params"><h2>Syntax</h2><table class="params">${rows(e)}</table></section>` : ""}
+      ${e.syn?.length ? `<section class="sec sec-params"><h2>${e.plain ? "At a glance" : "Syntax"}</h2><table class="params">${rows(e)}</table></section>` : ""}
       ${e.gotchas?.length ? `<section class="sec sec-gotchas"><h2>Gotchas</h2><div class="callout">${list(e.gotchas)}</div></section>` : ""}
       ${e.code ? `<section class="sec sec-code"><h2>Example</h2>
         <div class="code-wrap"><div class="code-bar"><span>${L.name}</span><button class="copy-btn" type="button">Copy</button></div><pre><code data-lang="${langOf(e)}">${esc(e.code)}</code></pre></div>
@@ -77,7 +89,7 @@
   function renderSheet() {
     main.innerHTML = `<div class="sheet"><h1>${esc(G.name)}</h1><p class="summary">${esc(G.intro)}</p>
       <div class="sheet-tools"><input type="search" id="sheet-q" placeholder="Filter this sheet  ( / )" autocomplete="off" aria-label="Filter this sheet"><button class="btn ghost" id="sheet-print" type="button">Print or save as PDF</button></div>
-      <p class="hint">Click any code to copy it. Click a heading for ${G.picks.length ? "examples and common mistakes" : "more"}.</p>
+      <p class="hint">${ENTRIES.some(e => (e.syn || []).some(r => MT.rowKind(r, { plain: e.plain, keys: G.keys }) === "copy")) ? "Click any code to copy it. " : ""}${G.downloads ? "Click a program with ↗ to get it. " : ""}Click a heading for ${G.picks.length ? "examples and common mistakes" : "more"}.</p>
       <div id="sheet-body"></div>
       <section class="picks-wrap"><h2>Which one should I use?</h2><div class="scroll"><table class="guide picks"><tr><th>You need</th><th>Reach for</th><th>Why</th></tr>${G.picks.map(([need, use, id, why]) => `<tr><td>${esc(need)}</td><td data-l="Reach for"><a href="#${id}">${esc(use)}</a></td><td data-l="Why">${esc(why)}</td></tr>`).join("")}</table></div></section>
       <p class="footnote">${esc(G.footnote)}</p></div>`;

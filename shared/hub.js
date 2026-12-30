@@ -14,9 +14,10 @@
 
   // ── Quick lookup: finds single syntax rows, so the answer shows up without opening a page ──
   const split = t => t.toLowerCase().split(/[^a-z0-9+#]+/);
-  const row = (code, what, title, tags, where, tag, href, lang) => ({ lang, code, what, tag, href, name: title, row: (code + " " + what).toLowerCase(), head: split(title), title: (title + " " + tags).toLowerCase(), where: split(where) });
+  const row = (code, what, title, tags, where, tag, href, lang, kind = "copy", url = "") => ({ kind, url, lang, code, what, tag, href, name: title, row: (code + " " + what).toLowerCase(), head: split(title), title: (title + " " + tags).toLowerCase(), where: split(where) });
   const ROWS = [
-    ...INDEX.flatMap(e => e.syn.map(([code, what]) => row(code, what, e.title, (e.tags || []).join(" "), `${e.g} ${label(e)}`, label(e), `${e.g}/index.html#${e.id}`, /^(ini|yaml|dockerfile|vim)$/.test(e.l) ? (e.g === "vim" ? "text" : "bash") : e.l))),
+    ...INDEX.flatMap(e => e.syn.map(([code, what, own]) => row(code, what, e.title, (e.tags || []).join(" "), `${e.g} ${label(e)}`, label(e), `${e.g}/index.html#${e.id}`, /^(ini|yaml|dockerfile|vim)$/.test(e.l) ? (e.g === "vim" ? "text" : "bash") : e.l, MT.rowKind([code, what, own], e)))),
+    ...INDEX.flatMap(e => Object.entries(e.get || {}).map(([name, url]) => row(name, "Download or open it.", e.title, "download get install app program", `${e.g} ${label(e)}`, label(e), `${e.g}/index.html#${e.id}`, "text", "link", url))),
     ...SH.flatMap(([task, ...cmds]) => cmds.map((c, i) => c.startsWith("(") && i ? null : row(c, task + ".", "Shell phrasebook", "", ["bash", "powershell", "cmd command prompt windows"][i], SHELL_NAMES[i], "#compare/shells", ["bash", "powershell", "cmd"][i]))).filter(Boolean),
   ];
   // Short words such as "c" or "in" must match a whole word; longer ones can match part of one ("sort" finds "sorted").
@@ -73,7 +74,7 @@
       const v = input.value.trim(), rows = v ? lookup(v) : [], pages = v ? MT.search(INDEX, v.replace(/['’?]/g, "").split(/\s+/).filter((w, _, all) => all.length < 2 || !FILLER.has(w.toLowerCase())).join(" ") || v).slice(0, 6) : [], shown = all ? rows : rows.slice(0, 12);
       const tasks = v ? CMP.filter(t => v.toLowerCase().split(/\s+/).every(w => has((t.title + " " + t.note).toLowerCase(), w))).slice(0, 3) : [];
       $("#hits").innerHTML = !v ? "" : !rows.length && !pages.length && !tasks.length ? `<p class="nav-empty">No matches for “${esc(v)}”. Try fewer or simpler words.</p>` :
-        (rows.length ? `<table class="quick">${shown.map((r, i) => `<tr><td class="ql">${esc(r.tag)}</td><td class="qc"><code>${codeHTML(r.code, r.lang, true)}</code></td><td>${esc(r.what)} <a href="${r.href}">${esc(r.name)}</a></td><td class="qb"><button type="button" data-row="${i}" aria-label="Copy this code">Copy</button></td></tr>`).join("")}</table>` : "") +
+        (rows.length ? `<table class="quick">${shown.map((r, i) => `<tr><td class="ql">${esc(r.tag)}</td><td class="qc">${r.kind === "copy" ? `<code>${codeHTML(r.code, r.lang, true)}</code>` : `<span class="${r.kind}">${esc(r.code)}</span>`}</td><td>${esc(r.what)} <a href="${r.href}">${esc(r.name)}</a></td><td class="qb">${r.kind === "link" ? `<a class="open" href="${esc(r.url || MT.rowURL(r.code))}" target="_blank" rel="noopener">Visit ↗</a>` : r.kind !== "copy" ? `<a class="open" href="${r.href}">Open</a>` : `<button type="button" data-row="${i}" aria-label="Copy this code">Copy</button>`}</td></tr>`).join("")}</table>` : "") +
         (rows.length > shown.length ? `<button class="btn ghost more" type="button">Show all ${rows.length}</button>` : "") +
         (pages.length || tasks.length ? `<p class="hit-pages">Full pages: ${[...tasks.map(t => `<a href="#compare/${t.id}">${esc(t.title)} (compared)</a>`), ...pages.map(e => `<a href="${e.g}/index.html#${e.id}">${esc(e.title)} (${esc(label(e))})</a>`)].join("")}</p>` : "");
       $("#hits").querySelectorAll("[data-row]").forEach(b => b.onclick = () => copy(shown[b.dataset.row].code, b));
@@ -81,14 +82,14 @@
     };
     // The search stays in the address, so Back and bookmarks work.
     input.oninput = () => { all = false; draw(); history.replaceState(null, "", input.value.trim() ? "#q=" + encodeURIComponent(input.value.trim()) : location.pathname + location.search); };
-    // Arrow keys pick a result, Enter copies it, Shift+Enter opens its page.
+    // Arrow keys pick a result, Enter copies it (or opens it, when there's nothing to copy), Shift+Enter opens its page.
     let at_ = 0;
     const pick = n => { const r = $("#hits").querySelectorAll(".quick tr"); if (!r.length) return; at_ = (n + r.length) % r.length; r.forEach((x, i) => x.classList.toggle("on", i === at_)); r[at_].scrollIntoView({ block: "nearest" }); };
     const draw0 = draw; draw = () => { draw0(); at_ = 0; pick(0); };
     input.onkeydown = e => {
       const cur = $("#hits .quick tr.on");
       if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); pick(at_ + (e.key === "ArrowDown" ? 1 : -1)); }
-      else if (e.key === "Enter") { const t = e.shiftKey || !cur ? (cur || $("#hits")).querySelector("a") : cur.querySelector("button"); t?.click(); }
+      else if (e.key === "Enter") { const t = e.shiftKey || !cur ? (cur || $("#hits")).querySelector("a") : cur.querySelector("button, .open"); t?.click(); }
       else if (e.key === "Escape") { input.value = ""; input.oninput(); }
     };
     draw();

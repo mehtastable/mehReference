@@ -17,6 +17,8 @@ window.MT = (function () {
     cpp: { name: "C++", hl: "cpp", ext: "cpp" }, java: { name: "Java", hl: "java", ext: "java" },
     bash: { name: "Bash", hl: "bash", ext: "sh" }, powershell: { name: "PowerShell", hl: "powershell" }, cmd: { name: "Batch file", hl: "dos" },
     sql: { name: "SQL", hl: "sql" }, yaml: { name: "YAML", hl: "yaml" }, ini: { name: "Config file", hl: "ini" },
+    rust: { name: "Rust", hl: "rust", ext: "rs" }, fortran: { name: "Fortran", hl: "fortran", ext: "f90" }, r: { name: "R", hl: "r", ext: "R" },
+    matlab: { name: "MATLAB", hl: "matlab", ext: "m" }, mathematica: { name: "Mathematica", hl: "wolfram", ext: "wl" }, spss: { name: "SPSS syntax", hl: "spss", ext: "sps" },
     vim: { name: "vimrc", hl: "vim" }, dockerfile: { name: "Dockerfile", hl: "dockerfile" }, text: { name: "Text", hl: "plaintext", ext: "txt" },
   };
 
@@ -110,6 +112,20 @@ window.MT = (function () {
   const codeHTML = (code, lang, list) => AetherCode.html(code, /^(bash|powershell|cmd|text)$/.test(lang) ? lang : LANG[lang]?.hl || lang, list);
   function highlight(scope) { scope.querySelectorAll("pre code[data-lang]").forEach(c => (c.innerHTML = codeHTML(c.textContent, c.dataset.lang))); }
 
+  // What a row's first cell is, which decides what a click does:
+  //   copy  code: click to copy     keys  a keyboard shortcut     text  a name, menu or fact: nothing to copy     link  a web address: opens
+  // An entry can say plain: true (all text) or a guide keys: true (Vim). A row's own third value ("copy" or "text") wins.
+  const KEYS = /^(?:(?:Cmd|Ctrl|Alt|Option|Shift|Win)\+\S|[CM]-\S|(?:Shift|Esc|Enter|Tab|Space|Up|Down|F\d{1,2})(?=$|[ ,|]))/;
+  function rowKind([code, , own], e) {
+    if (own) return own;
+    if (/^(https?:\/\/)?[\w-]+(\.[\w-]+)*\.(com|org|io|net|dev)(\/\S*)?$/.test(code)) return "link";
+    if (KEYS.test(code)) return "keys";
+    if (e.keys && !/^(:|vim)/.test(code)) return "keys";
+    if (e.plain || /^[A-Z][A-Za-z -]+ > [A-Z]/.test(code)) return "text";
+    return "copy";
+  }
+  const rowURL = code => /^https?:/.test(code) ? code : "https://" + code;
+
   // Every search word must appear somewhere; matches in the title come first, then tags.
   function search(items, q) {
     const words = q.toLowerCase().split(/\s+/).filter(Boolean);
@@ -131,5 +147,5 @@ window.MT = (function () {
     const el = $(".status-line");
     return (where, what, keys) => (el.innerHTML = `<b>${esc(where)}</b><span class="what">${esc(what)}</span><span class="keys">${keys.map(([k, v]) => `<span><kbd>${esc(k)}</kbd> ${esc(v)}</span>`).join("")}</span>`);
   }
-  return { OWN, statusLine, codeHTML, $, esc, store, root, guide, LANG, copy, highlight, search };
+  return { rowKind, rowURL, OWN, statusLine, codeHTML, $, esc, store, root, guide, LANG, copy, highlight, search };
 })();
