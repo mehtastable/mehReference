@@ -14,5 +14,9 @@ window.GUIDE = {
     ["Stop when something fails", "$ErrorActionPreference = 'Stop'", "ps-errors", "Many errors otherwise only print a message."],
   ],
   footnote: "Written for PowerShell 7, with notes where Windows PowerShell 5.1 differs. These weren't run here.",
+  more: [
+    ["PowerShell 101", "https://learn.microsoft.com/en-us/powershell/scripting/learn/ps101/00-introduction", "Microsoft's free beginner book."],
+    ["PowerShell documentation", "https://learn.microsoft.com/en-us/powershell/", "Every command."],
+  ],
 };
 window.ENTRIES = [];

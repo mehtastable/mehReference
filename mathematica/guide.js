@@ -16,5 +16,10 @@ window.GUIDE = {
     ["Use the answer from Solve", "expr /. answer", "wl-algebra", "Answers are rules, not values."],
   ],
   footnote: "Outputs come from Mathics 10, a free program that runs the basics of the language, not from Mathematica itself. InputForm keeps them on one line; without it, Mathematica draws fractions and powers as you'd write them. Examples that need Mathematica say so and weren't run.",
+  more: [
+    ["An Elementary Introduction to the Wolfram Language", "https://www.wolfram.com/language/elementary-introduction/", "Free book for beginners, with exercises."],
+    ["Wolfram Language documentation", "https://reference.wolfram.com/language/", "Every function, with examples you can run."],
+    ["Mathematica Stack Exchange", "https://mathematica.stackexchange.com/", "Questions and answers."],
+  ],
 };
 window.ENTRIES = [];

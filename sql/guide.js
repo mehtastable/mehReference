@@ -15,5 +15,11 @@ window.GUIDE = {
     ["Insert or update", "ON CONFLICT DO UPDATE", "sql-write", "Works in PostgreSQL and SQLite."],
   ],
   footnote: "Examples were run on SQLite. Differences in PostgreSQL and MySQL are noted where they matter.",
+  more: [
+    ["SQLBolt", "https://sqlbolt.com/", "Short lessons with exercises."],
+    ["PostgreSQL tutorial", "https://www.postgresql.org/docs/current/tutorial.html", "From one of the most used databases."],
+    ["Use The Index, Luke", "https://use-the-index-luke.com/", "Free book on making queries fast."],
+    ["SQLite documentation", "https://sqlite.org/docs.html", "The official reference."],
+  ],
 };
 window.ENTRIES = [];

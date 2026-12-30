@@ -43,7 +43,11 @@
     ev.preventDefault(); const box = $("#sheet-q") || search; box.focus(); box.select();
   });
 
-  const list = items => `<ul class="clean">${items.map(i => `<li>${esc(i)}</li>`).join("")}</ul>`;
+  // A claim with its own source is [text, source name, url]; the source is linked right after it.
+  const src = (label, url) => ` <a class="src" href="${esc(url)}" target="_blank" rel="noopener" title="Source: ${esc(label)}">${esc(label)} ↗</a>`;
+  const list = items => `<ul class="clean">${items.map(i => `<li>${Array.isArray(i) ? esc(i[0]) + src(i[1], i[2]) : esc(i)}</li>`).join("")}</ul>`;
+  // Learn more: GUIDE.more in guide.js, [name, url, what it is].
+  const moreHTML = () => G.more?.length ? `<section id="more"><h2>Learn more</h2><ul class="more">${G.more.map(([n, u, d]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)} ↗</a> ${esc(d)}</li>`).join("")}</ul></section>` : "";
   // In rows with nothing to copy, program names listed in GUIDE.downloads become links to their download page.
   const NAMES = Object.keys(G.downloads || {}).sort((a, b) => b.length - a.length).map(n => n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
   const NAME = NAMES.length ? new RegExp(`(?<![\\w-])(${NAMES.join("|")})(?![\\w-])`) : null;
@@ -55,7 +59,7 @@
     text: () => `<td class="plain">${linked(r[0])}</td>`,
     link: () => `<td class="plain"><a href="${esc(MT.rowURL(r[0]))}" target="_blank" rel="noopener">${esc(r[0])} ↗</a></td>`,
   })[MT.rowKind(r, { plain: e.plain, keys: G.keys })]();
-  const rows = e => (e.rows || e.syn).map(r => `<tr>${first(r, e)}<td>${e.plain ? linked(r[1]) : esc(r[1])}</td></tr>`).join("");
+  const rows = e => (e.rows || e.syn).map(r => `<tr>${first(r, e)}<td>${e.plain ? linked(r[1]) : esc(r[1])}${r[3] ? src(...r[3]) : ""}</td></tr>`).join("");
   // Click any piece of syntax to copy it.
   main.addEventListener("click", ev => {
     const c = ev.target.closest("td > code");
@@ -89,9 +93,10 @@
   function renderSheet() {
     main.innerHTML = `<div class="sheet"><h1>${esc(G.name)}</h1><p class="summary">${esc(G.intro)}</p>
       <div class="sheet-tools"><input type="search" id="sheet-q" placeholder="Filter this sheet  ( / )" autocomplete="off" aria-label="Filter this sheet"><button class="btn ghost" id="sheet-print" type="button">Print or save as PDF</button></div>
-      <p class="hint">${ENTRIES.some(e => (e.syn || []).some(r => MT.rowKind(r, { plain: e.plain, keys: G.keys }) === "copy")) ? "Click any code to copy it. " : ""}${G.downloads ? "Click a program with ↗ to get it. " : ""}Click a heading for ${G.picks.length ? "examples and common mistakes" : "more"}.</p>
+      <p class="hint">${ENTRIES.some(e => (e.syn || []).some(r => MT.rowKind(r, { plain: e.plain, keys: G.keys }) === "copy")) ? "Click any code to copy it. " : ""}${G.downloads ? "Click a program with ↗ to get it. " : ""}Click a heading for ${G.picks.length ? "examples, common mistakes and documentation" : "more"}.</p>
       <div id="sheet-body"></div>
       <section class="picks-wrap"><h2>Which one should I use?</h2><div class="scroll"><table class="guide picks"><tr><th>You need</th><th>Reach for</th><th>Why</th></tr>${G.picks.map(([need, use, id, why]) => `<tr><td>${esc(need)}</td><td data-l="Reach for"><a href="#${id}">${esc(use)}</a></td><td data-l="Why">${esc(why)}</td></tr>`).join("")}</table></div></section>
+      ${moreHTML()}
       <p class="footnote">${esc(G.footnote)}</p></div>`;
     const draw = () => {
       const words = $("#sheet-q").value.toLowerCase().split(/\s+/).filter(Boolean);

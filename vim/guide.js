@@ -13,5 +13,9 @@ window.GUIDE = {
     ["Edit many lines at once", "Ctrl+V, then I", "vim-visual", "Block selection."],
   ],
   footnote: "Works in Vim and Neovim. Plain vi lacks some features, such as visual mode and text objects.",
+  more: [
+    ["OpenVim", "https://openvim.com/", "Interactive lessons in your browser."],
+    ["Vim help", "https://vimhelp.org/", "The official help, searchable."],
+  ],
 };
 window.ENTRIES = [];

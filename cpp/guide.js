@@ -19,5 +19,11 @@ window.GUIDE = {
     ["Read text safely in C", "fgets + strtol", "c-strings", "Bounded, and conversion errors are detectable."],
   ],
   footnote: "C examples compile as C17 and C++ examples as C++23 with GCC, with -Wall -Wextra. Entries that need C++20 or C++23 are labeled. For microcontroller specifics, see meh.Embedded.",
+  more: [
+    ["Learn C++", "https://www.learncpp.com/", "Free, complete C++ course."],
+    ["Beej's Guide to C", "https://beej.us/guide/bgc/", "Free, friendly C book."],
+    ["cppreference", "https://en.cppreference.com/", "Every part of C and C++, with examples."],
+    ["C++ Core Guidelines", "https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines", "Good habits, from the language's designers."],
+  ],
 };
 window.ENTRIES = [];

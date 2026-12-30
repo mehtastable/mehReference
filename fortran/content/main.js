@@ -86,7 +86,7 @@ end program basics`,
     print '(i0, a, i0)', i, " x ", j
 end program control`,
   gotchas: ["Fortran doesn't promise to skip the second half of an .and. test. if (i <= n .and. a(i) > 0) can read past the end of a. Use two ifs.", "After a loop that ran to the end, i is n + 1."],
-  docs: [["Fortran-lang: control flow", "https://fortran-lang.org/learn/quickstart/operators_control_flow/"]], see: ["f-arrays"] },
+  docs: [["Fortran-lang: control flow", "https://fortran-lang.org/learn/quickstart/operators_control_flow/"], ["Fortran Wiki", "https://fortranwiki.org/fortran/show/HomePage"]], see: ["f-arrays"] },
 { id: "f-arrays", title: "Arrays", cat: "Basics", tags: ["allocatable", "matrix", "matmul", "sum", "maxval", "reshape", "where", "slice", "column major", "dimension", "transpose"],
   sum: "Whole-array math without loops. Positions start at 1, and columns are stored together.",
   syn: [

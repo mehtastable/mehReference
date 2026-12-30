@@ -14,5 +14,9 @@ window.GUIDE = {
     ["Anything longer than a few lines", "PowerShell", "cmd-batch", "Batch files are awkward for real scripts."],
   ],
   footnote: "For Windows 10 and 11. These weren't run here.",
+  more: [
+    ["Windows commands", "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/windows-commands", "Microsoft's list, A to Z."],
+    ["SS64", "https://ss64.com/nt/", "Every command with practical examples."],
+  ],
 };
 window.ENTRIES = [];

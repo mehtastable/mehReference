@@ -13,5 +13,10 @@ window.GUIDE = {
     ["Reach a machine behind another", "ssh -J", "ssh", "No need to copy keys to the middle machine."],
   ],
   footnote: "Commands are for Debian and Ubuntu unless noted. Most need a real system and administrator rights, so they weren't run here.",
+  more: [
+    ["ArchWiki", "https://wiki.archlinux.org/", "The most thorough Linux reference. Useful on any distribution."],
+    ["Ubuntu Server documentation", "https://documentation.ubuntu.com/server/", "Official how-to guides."],
+    ["Linux man pages", "https://man7.org/linux/man-pages/", "Every command's manual."],
+  ],
 };
 window.ENTRIES = [];

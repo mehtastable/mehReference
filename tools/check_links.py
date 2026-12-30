@@ -14,7 +14,7 @@ import urllib.error
 import urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-FILES = sorted(ROOT.glob("*/content/*.js")) + [ROOT / "guides.js", ROOT / "README.md"]
+FILES = sorted([*ROOT.glob("*/content/*.js"), *ROOT.glob("*/guide.js")]) + [ROOT / "guides.js", ROOT / "README.md"]
 SKIP = re.compile(r"127\.0\.0\.1|localhost|example\.com|mehtastable\.github\.io/meh(Reference|DataScience)")
 UA = "Mozilla/5.0 (meh.Reference link check; +https://mehtastable.github.io/mehReference/)"
 

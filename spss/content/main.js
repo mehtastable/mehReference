@@ -9,7 +9,7 @@ VALUE LABELS group 1 'Control' 2 'Course'.
 FORMATS id group hours (F2.0) score (F4.1).`;
 ENTRIES.push(
 { id: "spss-which", title: "Which Test Do I Need?", cat: "Choose", plain: true, tags: ["decide", "t test", "anova", "chi-square", "correlation", "regression", "nonparametric", "normal", "ordinal", "scale", "nominal"],
-  sum: "Ask what you're measuring and how many groups you have. The right column says where to click.",
+  sum: "Ask what you're measuring and how many groups you have. The right column says where to click. UCLA's guide, linked below, works through an example of nearly every row.",
   syn: [
     ["One group against a known value", "Analyze > Compare Means > One-Sample T Test"],
     ["Two separate groups, a number", "Analyze > Compare Means > Independent-Samples T Test"],
@@ -24,8 +24,8 @@ ENTRIES.push(
     ["Predict yes or no", "Analyze > Regression > Binary Logistic"],
     ["Is it normal?", "Analyze > Descriptive Statistics > Explore, then Plots: Normality plots with tests"],
   ],
-  gotchas: ["Every dialog has a Paste button. It writes the syntax for you instead of running it. Use it every time, and you have a record of what you did.", "Set Measure in Variable View (Scale, Ordinal, Nominal). Some menus hide variables with the wrong one.", "With a large sample, tiny differences are significant. Look at the effect size too."],
-  docs: [["UCLA: which statistical test in SPSS", "https://stats.oarc.ucla.edu/spss/whatstat/"], ["IBM SPSS documentation", "https://www.ibm.com/docs/en/spss-statistics"]], see: ["spss-compare", "spss-tables", "spss-regression"] },
+  gotchas: ["Every dialog has a Paste button. It writes the syntax for you instead of running it. Use it every time, and you have a record of what you did.", "Set Measure in Variable View (Scale, Ordinal, Nominal). Some menus hide variables with the wrong one.", ["A p-value doesn't measure how big a difference is. With a large sample, tiny ones are significant, so report the effect size too.", "ASA statement on p-values", "https://doi.org/10.1080/00031305.2016.1154108"]],
+  docs: [["UCLA: which statistical test in SPSS", "https://stats.oarc.ucla.edu/spss/whatstat/what-statistical-analysis-should-i-usestatistical-analyses-using-spss/"], ["IBM SPSS documentation", "https://www.ibm.com/docs/en/spss-statistics"]], see: ["spss-compare", "spss-tables", "spss-regression"] },
 { id: "spss-data", title: "Open & Save Data", cat: "Prepare data", tags: ["get file", "get data", "csv", "excel", "import", "data list", "save outfile", "sav", "export", "dataset"],
   sum: "Every command ends with a period. Capitals don't matter.",
   syn: [
@@ -138,7 +138,7 @@ LIST /CASES=FROM 1 TO 3.`,
   code: STUDY + String.raw`
 DESCRIPTIVES score hours.
 MEANS TABLES=score BY group.`,
-  gotchas: ["An average of categories (1 = red, 2 = blue) means nothing. Use FREQUENCIES.", "In the normality test, Sig. under .05 means not normal. With large samples it's almost always under .05, so look at the chart."],
+  gotchas: ["An average of categories (1 = red, 2 = blue) means nothing. Use FREQUENCIES.", ["In the normality test, Sig. under .05 means not normal. Large samples fail it for tiny, harmless differences and small ones often pass anyway, so look at the Q-Q plot too.", "Ghasemi and Zahediasl, 2012", "https://pmc.ncbi.nlm.nih.gov/articles/PMC3693611"]],
   docs: [["FREQUENCIES", "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=reference-frequencies"], ["EXAMINE", "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=reference-examine"]], see: ["spss-compare"] },
 { id: "spss-compare", title: "Compare Two Groups: t Tests", cat: "Analyze", tags: ["t-test", "independent", "paired", "levene", "mann-whitney", "wilcoxon", "npar tests", "effect size", "cohen", "one-sample", "p value"],
   sum: "Are two averages different, beyond chance?",
@@ -151,7 +151,7 @@ MEANS TABLES=score BY group.`,
   ],
   code: STUDY + String.raw`
 T-TEST GROUPS=group(1 2) /VARIABLES=score.`,
-  gotchas: ["Read Levene's test first. If its Sig. is under .05, use the row Equal variances not assumed. Many people always use that row, which is fine.", "Sig. .000 means less than .001. Write p < .001.", "Report it like this: t(8) = -3.44, p = .009, with both averages and standard deviations."],
+  gotchas: [["Use the row Equal variances not assumed (Welch's t test). Older guides choose the row by Levene's test, but always using Welch's is more reliable. If your instructor wants Levene's: Sig. under .05 means use this row.", "Delacre and others, 2017", "https://doi.org/10.5334/irsp.82"], ["Sig. .000 means less than .001. Write p < .001.", "APA statistics guide (PDF)", "https://apastyle.apa.org/instructional-aids/numbers-statistics-guide.pdf"], ["Report it like this: t(8) = -3.44, p = .009, with both averages and standard deviations. In the other row, the number in brackets isn't whole: t(7.94).", "APA statistics guide (PDF)", "https://apastyle.apa.org/instructional-aids/numbers-statistics-guide.pdf"]],
   docs: [["T-TEST", "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=reference-t-test"], ["UCLA: t test output explained", "https://stats.oarc.ucla.edu/spss/output/t-test/"]], see: ["spss-anova", "spss-which"] },
 { id: "spss-anova", title: "Three or More Groups: ANOVA", cat: "Analyze", tags: ["oneway", "unianova", "glm", "post hoc", "tukey", "bonferroni", "games-howell", "kruskal-wallis", "interaction", "repeated measures", "ancova", "f test"],
   sum: "ANOVA says whether any group differs. The post hoc test says which.",
@@ -172,8 +172,8 @@ END DATA.
 VALUE LABELS tire 1 'Soft' 2 'Medium' 3 'Hard'.
 FORMATS tire (F1.0) time (F5.1).
 ONEWAY time BY tire /STATISTICS=DESCRIPTIVES /POSTHOC=TUKEY.`,
-  gotchas: ["Don't run a t test for every pair instead. With several tests, one will look significant by luck.", "If the interaction is significant, the effect of one variable depends on the other. Look at that before the main effects."],
-  docs: [["ONEWAY", "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=reference-oneway"], ["UCLA: ANOVA examples in SPSS", "https://stats.oarc.ucla.edu/spss/whatstat/"]], see: ["spss-compare"] },
+  gotchas: [["Don't run a t test for every pair instead. Every extra test raises the chance that one looks significant by luck.", "PeerJ: multiple comparisons", "https://doi.org/10.7717/peerj.10387"], "If the interaction is significant, the effect of one variable depends on the other. Look at that before the main effects."],
+  docs: [["ONEWAY", "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=reference-oneway"], ["UCLA: ANOVA examples in SPSS", "https://stats.oarc.ucla.edu/spss/whatstat/what-statistical-analysis-should-i-usestatistical-analyses-using-spss/"]], see: ["spss-compare"] },
 { id: "spss-tables", title: "Two Categories: Crosstabs & Chi-Square", cat: "Analyze", tags: ["crosstabs", "chisq", "fisher", "phi", "cramer", "expected", "percent", "contingency", "relationship"],
   sum: "Is one category related to another?",
   syn: [
@@ -191,8 +191,8 @@ END DATA.
 VALUE LABELS group 1 'Control' 2 'Course' /passed 0 'Failed' 1 'Passed'.
 WEIGHT BY n.
 CROSSTABS group BY passed /CELLS=COUNT ROW /STATISTICS=CHISQ PHI.`,
-  gotchas: ["Below the table, SPSS says how many cells have an expected count under 5. If that's more than 20%, use Fisher's exact test.", "Put the cause in the rows and use row percents. Then compare down the columns.", "WEIGHT BY stays on until you run WEIGHT OFF."],
-  docs: [["CROSSTABS", "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=reference-crosstabs"]], see: ["spss-which"] },
+  gotchas: [["Below the table, SPSS says how many cells have an expected count under 5. If that's more than 20%, use Fisher's exact test.", "Penn State: Fisher's exact test", "https://online.stat.psu.edu/stat504/Lesson04.html#fishers-exact-test"], ["For a table bigger than 2 × 2, SPSS needs its Exact Tests add-on for Fisher's test.", "UCLA: Fisher's exact test", "https://stats.oarc.ucla.edu/spss/whatstat/what-statistical-analysis-should-i-usestatistical-analyses-using-spss/"], "Put the cause in the rows and use row percents. Then compare down the columns.", "WEIGHT BY stays on until you run WEIGHT OFF."],
+  docs: [["CROSSTABS", "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=reference-crosstabs"], ["UCLA: chi-square and Fisher examples", "https://stats.oarc.ucla.edu/spss/whatstat/what-statistical-analysis-should-i-usestatistical-analyses-using-spss/"], ["Penn State: when to use Fisher's test", "https://online.stat.psu.edu/stat504/Lesson04.html#fishers-exact-test"]], see: ["spss-which"] },
 { id: "spss-regression", title: "Correlation & Regression", cat: "Analyze", tags: ["correlations", "pearson", "spearman", "linear", "logistic", "r square", "beta", "odds ratio", "dummy", "vif", "predict", "residuals", "nonpar corr"],
   sum: "How strongly do numbers go together, and can one predict the other?",
   syn: [
@@ -225,7 +225,7 @@ BEGIN DATA
 END DATA.
 COMPUTE q2r = 6 - q2.
 RELIABILITY /VARIABLES=q1 q2r q3 q4 /MODEL=ALPHA /SUMMARY=TOTAL.`,
-  gotchas: ["A negative or very low alpha usually means you forgot to turn a question around.", "Above .70 is the usual rule of thumb. Above .95 can mean the questions are nearly the same.", "Adding questions raises alpha even if they're not better."],
+  gotchas: ["A negative or very low alpha usually means you forgot to turn a question around.", [".70 or higher is usually called acceptable, but it's a convention, not a law.", "UCLA: Cronbach's alpha", "https://stats.oarc.ucla.edu/spss/faq/what-does-cronbachs-alpha-mean/"], ["Adding questions raises alpha even if they're no better. Above about .90, some may just repeat each other.", "Tavakol and Dennick, 2011", "https://pmc.ncbi.nlm.nih.gov/articles/PMC4205511"]],
   docs: [["RELIABILITY", "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=reference-reliability"], ["UCLA: Cronbach's alpha", "https://stats.oarc.ucla.edu/spss/faq/what-does-cronbachs-alpha-mean/"]], see: ["spss-transform"] },
 { id: "spss-syntax", title: "Syntax Window, Charts & Output", cat: "Tools", tags: ["run", "paste", "comment", "graph", "ggraph", "export", "output", "shortcut", "python", "r", "macro", "journal", "pspp", "production"],
   sum: "Syntax is your record of what you did. File > New > Syntax opens a window for it.",

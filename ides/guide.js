@@ -62,5 +62,10 @@ window.GUIDE = {
     "meh.Embedded: IDEs & Tools": "https://mehtastable.github.io/mehEmbedded/ides/",
   },
   footnote: "Checked in December 2026. Prices and licenses change, so check the maker's page before you install. VS Code's own shortcuts are in the Text Editors guide.",
+  more: [
+    ["VS Code documentation", "https://code.visualstudio.com/docs", "Setup for every language."],
+    ["JetBrains Guide", "https://www.jetbrains.com/guide/", "Free tips and courses for PyCharm, IntelliJ IDEA and the others."],
+    ["Visual Studio documentation", "https://learn.microsoft.com/en-us/visualstudio/", "Official guides."],
+  ],
 };
 window.ENTRIES = [];

@@ -292,7 +292,7 @@ round(summary(m)$r.squared, 3)
 predict(m, data.frame(wt = 3, cyl = 4), interval = "confidence") |> round(1)
 
 round(chisq.test(table(mtcars$am, mtcars$vs))$p.value, 3)`,
-  gotchas: ["p > 0.05 doesn't prove there's no difference. Report the confidence interval too.", "Try twenty tests and one will look significant by chance. Correct with p.adjust().", "A category stored as numbers (1, 2, 3) is treated as an amount unless you wrap it in factor()."],
+  gotchas: [["p > 0.05 doesn't prove there's no difference. Report the confidence interval too.", "ASA statement on p-values", "https://doi.org/10.1080/00031305.2016.1154108"], ["Try twenty tests at 0.05 and expect about one false alarm. Correct with p.adjust().", "PeerJ: multiple comparisons", "https://doi.org/10.7717/peerj.10387"], ["t.test() already uses Welch's version, which doesn't assume equal variances. That's the recommended default.", "Delacre and others, 2017", "https://doi.org/10.5334/irsp.82"], "A category stored as numbers (1, 2, 3) is treated as an amount unless you wrap it in factor()."],
   docs: [["R: the stats package", "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/00Index.html"], ["An Introduction to Statistical Learning, free book", "https://www.statlearning.com/"], ["meh.DataScience: which test", "https://mehtastable.github.io/mehDataScience/"]], see: ["r-ggplot"] },
 { id: "r-packages", title: "Packages, Scripts & RStudio", cat: "Tools", tags: ["install.packages", "library", "renv", "rscript", "shortcuts", "quarto", "rmarkdown", "cran", "update", "command line"], lang: "r",
   sum: "Install once, load every time.",

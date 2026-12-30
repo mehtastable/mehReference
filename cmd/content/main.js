@@ -15,7 +15,7 @@ ENTRIES.push(
     ["exit", "Close."],
   ],
   gotchas: ["cd D:\\work without /d doesn't seem to do anything when you're on another drive.", "Put quotes around paths with spaces: cd \"C:\\Program Files\"."],
-  docs: [["Windows commands, A to Z", "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/windows-commands"]] },
+  docs: [["Windows commands, A to Z", "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/windows-commands"], ["SS64: every command, with examples", "https://ss64.com/nt/"]] },
 { id: "cmd-pipes", title: "Pipes, Redirection & Search", cat: "Basics", tags: ["find", "findstr", "grep", "redirect", "more", "clip", "type"],
   sum: "Join commands, save output and search text.",
   syn: [
@@ -32,7 +32,7 @@ ENTRIES.push(
     ["sort file.txt", "Sort lines."],
   ],
   gotchas: ["find needs double quotes around the text.", "findstr treats a space as 'or': findstr \"a b\" finds a or b. Use /c:\"a b\" for the exact phrase."],
-  docs: [["findstr", "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/findstr"]] },
+  docs: [["findstr", "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/findstr"], ["SS64: redirection", "https://ss64.com/nt/syntax-redirection.html"]] },
 { id: "cmd-files", title: "Copy, Move & Delete", cat: "Files", tags: ["copy", "xcopy", "robocopy", "del", "rmdir", "ren", "mkdir", "attrib", "mklink"],
   sum: "Classic file commands. Deleting here skips the Recycle Bin.",
   syn: [

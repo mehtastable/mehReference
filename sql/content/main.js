@@ -58,7 +58,7 @@ SELECT c.name AS never_bought
 FROM customer c LEFT JOIN sale s ON s.customer_id = c.id
 WHERE s.id IS NULL;`,
   gotchas: ["A condition on the right table in WHERE turns a LEFT JOIN back into an INNER JOIN. Put it in ON.", "After a LEFT JOIN, count a column from the right table. COUNT(*) gives 1 for rows with no match."],
-  docs: [["PostgreSQL: joined tables", "https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-JOIN"]] },
+  docs: [["PostgreSQL: joined tables", "https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-JOIN"], ["SQLite: SELECT and joins", "https://sqlite.org/lang_select.html"]] },
 { id: "sql-group", title: "GROUP BY & Aggregates", cat: "Querying", tags: ["count", "sum", "avg", "having", "filter", "aggregate"],
   sum: "Collapse rows into groups and calculate one result for each.",
   syn: [
@@ -83,7 +83,7 @@ ORDER BY best;
 SELECT driver, SUM(CASE WHEN tire = 'soft' THEN 1 ELSE 0 END) AS soft_laps
 FROM lap GROUP BY driver ORDER BY driver;`,
   gotchas: ["Every selected column should be in GROUP BY or inside an aggregate. SQLite and older MySQL settings let you break this and return a value from some row.", "To find duplicates: GROUP BY the column, HAVING COUNT(*) > 1."],
-  docs: [["PostgreSQL: aggregate functions", "https://www.postgresql.org/docs/current/functions-aggregate.html"]] },
+  docs: [["PostgreSQL: aggregate functions", "https://www.postgresql.org/docs/current/functions-aggregate.html"], ["SQLite: aggregate functions", "https://sqlite.org/lang_aggfunc.html"]] },
 { id: "sql-case-null", title: "NULL, CASE, Text & Dates", cat: "Querying", tags: ["coalesce", "nullif", "case when", "concat", "upper", "date", "substring"],
   sum: "Handle missing values, choose between values, and work with text and dates.",
   syn: [
@@ -188,7 +188,7 @@ UPDATE account SET cents = cents - 9000 WHERE name = 'checking';
 ROLLBACK;
 SELECT * FROM account;`,
   gotchas: ["Keep transactions short; others may be waiting on your locks.", "A handy safety net: BEGIN, run the risky UPDATE, look at the result, then COMMIT or ROLLBACK.", "In MySQL, CREATE, ALTER and DROP commit right away."],
-  docs: [["PostgreSQL: transactions", "https://www.postgresql.org/docs/current/tutorial-transactions.html"]] },
+  docs: [["PostgreSQL: transactions", "https://www.postgresql.org/docs/current/tutorial-transactions.html"], ["SQLite: transactions", "https://sqlite.org/lang_transaction.html"]] },
 { id: "sql-cte", title: "Subqueries & WITH", cat: "Going further", tags: ["cte", "with", "exists", "recursive", "subquery", "union"],
   sum: "Use one query inside another, or name the steps with WITH.",
   syn: [
@@ -214,7 +214,7 @@ WITH RECURSIVE tree AS (
 )
 SELECT depth, path FROM tree ORDER BY path;`,
   gotchas: ["A subquery used as a value must return at most one row in most databases.", "Give a recursive query a way to stop. Loops in the data can make it run forever."],
-  docs: [["PostgreSQL: WITH queries", "https://www.postgresql.org/docs/current/queries-with.html"]] },
+  docs: [["PostgreSQL: WITH queries", "https://www.postgresql.org/docs/current/queries-with.html"], ["SQLite: WITH", "https://sqlite.org/lang_with.html"]] },
 { id: "sql-window", title: "Window Functions", cat: "Going further", tags: ["over", "partition by", "row_number", "rank", "lag", "running total", "top n per group"],
   sum: "Calculate across related rows without collapsing them: ranks, running totals, differences.",
   syn: [

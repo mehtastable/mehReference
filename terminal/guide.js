@@ -12,5 +12,10 @@ window.GUIDE = {
     ["Shorten a long command", "alias", "shell-config", "Put it in ~/.zshrc or ~/.bashrc."],
   ],
   footnote: "Shortcuts are for Bash and Zsh with their default (Emacs-style) keys.",
+  more: [
+    ["The Missing Semester", "https://missing.csail.mit.edu/", "MIT's free course on the shell, editors and Git."],
+    ["tmux wiki", "https://github.com/tmux/tmux/wiki", "Official getting started guide."],
+    ["Apple: Terminal guide", "https://support.apple.com/guide/terminal/welcome/mac", "For macOS."],
+  ],
 };
 window.ENTRIES = [];

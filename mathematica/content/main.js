@@ -223,7 +223,7 @@ Print[MatrixPower[{{1, 1}, {1, 0}}, 10]]
 Print[Det[{{a, b}, {c, d}}] // InputForm]
 Print[Cross[{1, 0, 0}, {0, 1, 0}], " ", Norm[{3, 4}]]`,
   gotchas: ["m = {{1, 2}, {3, 4}} // MatrixForm stores the picture, not the matrix, and later math fails. Show it on a separate line.", "Exact eigenvalues of a large matrix can take forever. Use N[m] first."],
-  docs: [["Matrices and linear algebra", "https://reference.wolfram.com/language/guide/MatricesAndLinearAlgebra.html"]], see: ["wl-lists"] },
+  docs: [["Matrices and linear algebra", "https://reference.wolfram.com/language/guide/MatricesAndLinearAlgebra.html"], ["LinearSolve", "https://reference.wolfram.com/language/ref/LinearSolve.html"]], see: ["wl-lists"] },
 { id: "wl-plots", title: "Plots", cat: "Data & plots", tags: ["plot", "listplot", "plot3d", "manipulate", "parametric", "contour", "histogram", "show", "export", "legend", "label", "color", "slider", "barchart"],
   sum: "Plot[formula, {x, from, to}]. Options go at the end with ->.",
   syn: [

@@ -62,7 +62,7 @@ find demo -name '*.txt' -print0 | xargs -0 cat | sort
 find demo -name '*.log' -delete
 find demo -type f | wc -l | tr -d ' '`,
   gotchas: ["Without quotes, *.txt is expanded by the shell before find sees it.", "Put -delete last. Placed earlier, it deletes before the later filters apply."],
-  docs: [["GNU Findutils manual", "https://www.gnu.org/software/findutils/manual/find.html"]], see: ["files-folders", "pipes-redirects"],
+  docs: [["GNU Findutils manual", "https://www.gnu.org/software/findutils/manual/find.html"], ["man7: find", "https://man7.org/linux/man-pages/man1/find.1.html"]], see: ["files-folders", "pipes-redirects"],
 },
 {
   id: "pipes-redirects", title: "Pipes & Redirection", cat: "Working with text",

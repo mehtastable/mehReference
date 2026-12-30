@@ -16,6 +16,12 @@ window.GUIDE = {
     ["More than about 100 lines, or real data structures", "Python", "bash-scripts", "Bash gets fragile quickly past simple glue."],
   ],
   footnote: "Tested with Bash 5 on Linux. The examples avoid features missing from Bash 3.2, the version macOS ships, and entries note where the macOS commands differ.",
+  more: [
+    ["The Linux Command Line", "https://linuxcommand.org/tlcl.php", "Free book for beginners."],
+    ["BashGuide", "https://mywiki.wooledge.org/BashGuide", "How to write scripts that don't break."],
+    ["Bash manual", "https://www.gnu.org/software/bash/manual/bash.html", "The official reference."],
+    ["explainshell", "https://explainshell.com/", "Paste a command and see what every part does."],
+  ],
 };
 window.ENTRIES = [];
 // Bash uses a dollar sign plus { a lot, which JavaScript templates would treat as their own syntax.

@@ -121,7 +121,7 @@ for n in ids:
         print("duplicate", n)
     seen.add(n)`,
   gotchas: ["Set order isn't defined and can change between runs. Sort before printing or comparing output.", "s.remove(x) raises KeyError when x is missing; s.discard(x) doesn't."],
-  docs: [["Set types", "https://docs.python.org/3/library/stdtypes.html#set-types-set-frozenset"]],
+  docs: [["Set types", "https://docs.python.org/3/library/stdtypes.html#set-types-set-frozenset"], ["Tutorial: sets", "https://docs.python.org/3/tutorial/datastructures.html#sets"]],
   see: ["dicts"],
 },
 {

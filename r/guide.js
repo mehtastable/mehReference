@@ -17,5 +17,11 @@ window.GUIDE = {
     ["Compare two groups", "t.test()", "r-stats", "wilcox.test() when the data is far from normal."],
   ],
   footnote: "Tested with R 4.3, dplyr 1.1, tidyr and ggplot2. The |> pipe needs R 4.1 or newer.",
+  more: [
+    ["R for Data Science", "https://r4ds.hadley.nz/", "Free book. The best next step."],
+    ["Advanced R", "https://adv-r.hadley.nz/", "Free book on how the language works."],
+    ["CRAN manuals", "https://cran.r-project.org/manuals.html", "The official ones."],
+    ["Posit cheat sheets", "https://posit.co/resources/cheatsheets/", "One-page summaries of popular packages."],
+  ],
 };
 window.ENTRIES = [];

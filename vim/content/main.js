@@ -32,7 +32,7 @@ ENTRIES.push(
     ["zz", "Put this line in the middle of the screen."],
     ["ma, 'a", "Mark this line as a; go back to it."],
   ],
-  docs: [["Vim help: motions", "https://vimhelp.org/motion.txt.html"]] },
+  docs: [["Vim help: motions", "https://vimhelp.org/motion.txt.html"], ["Practice: openvim", "https://openvim.com/"]] },
 { id: "vim-edit", title: "Delete, Change, Copy, Paste", cat: "Editing", tags: ["delete", "yank", "paste", "change", "text object", "repeat", "indent"],
   sum: "Commands combine: an action (d, c, y) plus where (w, $, i\"). So dw deletes a word and ci\" changes what's in quotes.",
   syn: [

@@ -17,5 +17,10 @@ window.GUIDE = {
     ["Simulate over time", "ode45", "m-math", "ode15s when it crawls."],
   ],
   footnote: "Outputs come from GNU Octave 8, a free program that runs most MATLAB code, not from MATLAB itself. Examples that need MATLAB say so and weren't run.",
+  more: [
+    ["MATLAB Onramp", "https://matlabacademy.mathworks.com/details/matlab-onramp/gettingstarted", "Free course from MathWorks. Runs in your browser."],
+    ["MATLAB documentation", "https://www.mathworks.com/help/matlab/", "Every function, with examples."],
+    ["GNU Octave manual", "https://docs.octave.org/latest/", "For the free alternative."],
+  ],
 };
 window.ENTRIES = [];

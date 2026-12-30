@@ -14,5 +14,10 @@ window.GUIDE = {
     ["Find the commit that broke it", "git bisect", "git-history", "Binary search through history."],
   ],
   footnote: "Examples were run with Git 2.43.",
+  more: [
+    ["Pro Git", "https://git-scm.com/book/en/v2", "The official book, free."],
+    ["Learn Git Branching", "https://learngitbranching.js.org/", "Practice branches as a puzzle game."],
+    ["GitHub documentation", "https://docs.github.com/", "Everything on GitHub itself."],
+  ],
 };
 window.ENTRIES = [];

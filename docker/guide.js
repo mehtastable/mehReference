@@ -13,5 +13,9 @@ window.GUIDE = {
     ["Free disk space", "docker system prune", "docker-clean", "Read what it lists before you confirm."],
   ],
   footnote: "Docker isn't available where the other examples are tested, so these weren't run.",
+  more: [
+    ["Docker: get started", "https://docs.docker.com/get-started/", "Official tutorials."],
+    ["Docker Hub", "https://hub.docker.com/", "Ready-made images and how to use them."],
+  ],
 };
 window.ENTRIES = [];

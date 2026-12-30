@@ -39,6 +39,7 @@ Push the repository, then go to Settings → Pages → Deploy from a branch → 
 |---|---|
 | `id`, `title`, `cat`, `tags`, `sum` | URL slug, name, category (listed in the guide's `guide.js`), extra search words, one or two sentences |
 | `syn` | Rows of `[code, meaning]`. Shortcuts, menu paths and web addresses are recognized; to decide yourself, add `"text"` or `"copy"` as a third value |
+| `gotchas` with a source | Write `["the claim", "name of the source", "url"]` instead of plain text, and the source is linked next to it. In `syn`, it's a fourth value: `["name", "url"]` |
 | `plain` | `true` when every row holds names or facts instead of code |
 | `get` | Download buttons: names from `downloads` in the guide's `guide.js` |
 | `gotchas`, `docs`, `when`, `see` | Common mistakes; `[label, url]` links (at least one); when to use it; related ids |
@@ -47,6 +48,8 @@ Push the repository, then go to Settings → Pages → Deploy from a branch → 
 | `lang`, `std` | Only if different from the guide's language; a label such as `C++20` |
 
 **A guide:** `python3 tools/new_guide.py latex "LaTeX"`, then add it to `guides.js`. A new language also needs a line in `LANG` in `shared/core.js`.
+
+**Learn more:** the list at the bottom of each cheat sheet is `more` in the guide's `guide.js`: `[name, url, what it is]`.
 
 **Split or remove a guide:** each one is a folder. Move topics between `content/` folders, or delete the folder and its line in `guides.js`.
 

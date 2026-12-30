@@ -15,5 +15,11 @@ window.GUIDE = {
     ["Start a new project", "fpm", "f-build", "Builds, tests and downloads packages."],
   ],
   footnote: "Tested with gfortran 13 as Fortran 2018, with warnings treated as errors.",
+  more: [
+    ["Fortran-lang: learn", "https://fortran-lang.org/learn/", "The community's tutorials."],
+    ["Fortran Discourse", "https://fortran-lang.discourse.group/", "Ask questions here."],
+    ["Fortran Wiki", "https://fortranwiki.org/fortran/show/HomePage", "Explanations, libraries and code."],
+    ["gfortran manual", "https://gcc.gnu.org/onlinedocs/gfortran/", "Compiler options."],
+  ],
 };
 window.ENTRIES = [];

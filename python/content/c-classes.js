@@ -109,7 +109,7 @@ v = Version(2, 1)
 print(replace(v, minor=5), max(Version(1, 9), v))
 print({v: "current"}[Version(2, 1)])     # frozen, so usable as a key`,
   gotchas: ["tags: list = [] raises ValueError when the class is defined. Use field(default_factory=list).", "Annotations aren't checked at run time: Order(item=5) is accepted. Validate in __post_init__ or use a type checker."],
-  docs: [["dataclasses", "https://docs.python.org/3/library/dataclasses.html"]],
+  docs: [["dataclasses", "https://docs.python.org/3/library/dataclasses.html"], ["PEP 557: why and how", "https://peps.python.org/pep-0557/"]],
   see: ["classes", "type-hints"],
 },
 {
@@ -156,7 +156,7 @@ class Perm(Flag):
 p = Perm.READ | Perm.WRITE
 print(Perm.WRITE in p, p.value)`,
   gotchas: ["State.IDLE == 1 is False for a plain Enum. Compare members, or use IntEnum when you need integers."],
-  docs: [["enum", "https://docs.python.org/3/library/enum.html"]],
+  docs: [["enum", "https://docs.python.org/3/library/enum.html"], ["Enum HOWTO", "https://docs.python.org/3/howto/enum.html"]],
   see: ["control-flow"],
 },
 {

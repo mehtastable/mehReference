@@ -17,5 +17,11 @@ window.GUIDE = {
     ["Share data between threads", "Arc<Mutex<T>>", "rust-concurrency", "Arc shares it, Mutex locks it."],
   ],
   footnote: "Written for Rust 1.97, 2024 edition. Examples were compiled with warnings treated as errors.",
+  more: [
+    ["The Rust Book", "https://doc.rust-lang.org/book/", "The official book, free. Start here."],
+    ["Rust by Example", "https://doc.rust-lang.org/rust-by-example/", "Learn from small programs you can change."],
+    ["Rustlings", "https://rustlings.rust-lang.org/", "Small exercises to fix."],
+    ["Standard library", "https://doc.rust-lang.org/std/", "Every type and function."],
+  ],
 };
 window.ENTRIES = [];

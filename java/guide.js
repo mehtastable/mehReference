@@ -20,5 +20,10 @@ window.GUIDE = {
     ["Close files and connections", "try-with-resources", "java-exceptions", "Closes on success and on failure."],
   ],
   footnote: "Examples compile and run on Java 21, a long-term support release. Java 25 is the newer long-term support release; entries mention it where it changes what you'd write.",
+  more: [
+    ["Dev.java", "https://dev.java/learn/", "Oracle's official tutorials."],
+    ["Java Programming, University of Helsinki", "https://java-programming.mooc.fi/", "Free course with many exercises."],
+    ["Java 21 API", "https://docs.oracle.com/en/java/javase/21/docs/api/", "Every class and method."],
+  ],
 };
 window.ENTRIES = [];
